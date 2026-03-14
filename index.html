@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snalculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <div class="app-container" id="app">
+        <div class="calculator glass-panel">
+            <div class="top-section">
+                <!-- Calculator Display -->
+                <div class="calc-display" id="calcDisplay">
+                    <div class="calc-expr" id="calcExpr"></div>
+                    <div class="calc-result" id="calcResult">0</div>
+                </div>
+                
+                <!-- Game Canvas (Hidden Initially) -->
+                <div class="game-container hidden" id="gameContainer">
+                    <div class="game-header">
+                        <span>Score: <span id="score" class="score-text">0</span></span>
+                        <span>High: <span id="highScore" class="high-score-text">0</span></span>
+                    </div>
+                    <canvas id="gameCanvas" width="300" height="300"></canvas>
+                    <div class="game-over hidden" id="gameOverMenu">
+                        <h2>Game Over</h2>
+                        <button class="btn primary-btn" id="restartBtn">Play Again</button>
+                        <button class="btn secondary-btn" id="backBtn">Return to Calc</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="keypad" id="keypad">
+                <button class="key action-key" data-action="clear">AC</button>
+                <button class="key action-key" data-action="delete">DEL</button>
+                <button class="key op-key" data-action="op" data-value="/">÷</button>
+                <button class="key op-key" data-action="op" data-value="*">×</button>
+
+                <button class="key num-key" data-value="7">7</button>
+                <button class="key num-key" data-value="8">8</button>
+                <button class="key num-key" data-value="9">9</button>
+                <button class="key op-key" data-action="op" data-value="-">−</button>
+
+                <button class="key num-key" data-value="4">4</button>
+                <button class="key num-key" data-value="5">5</button>
+                <button class="key num-key" data-value="6">6</button>
+                <button class="key op-key" data-action="op" data-value="+">+</button>
+
+                <button class="key num-key" data-value="1">1</button>
+                <button class="key num-key" data-value="2">2</button>
+                <button class="key num-key" data-value="3">3</button>
+                <button class="key equals-key" data-action="calculate">=</button>
+                
+                <button class="key num-key zero-key" data-value="0">0</button>
+                <button class="key num-key" data-value=".">.</button>
+            </div>
+
+            <!-- Virtual D-Pad for Mobile (Hidden initially) -->
+            <div class="dpad hidden" id="dpad">
+                <button class="dpad-btn up" id="btnUp">▲</button>
+                <div class="dpad-middle">
+                    <button class="dpad-btn left" id="btnLeft">◀</button>
+                    <button class="dpad-btn right" id="btnRight">▶</button>
+                </div>
+                <button class="dpad-btn down" id="btnDown">▼</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
